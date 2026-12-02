@@ -621,7 +621,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
 
 /* Keep the entire active game visible without page scrolling */
 #gameScreen {
-  display:flex !important;
+  display:none;
   flex-direction:column;
   height:calc(100vh - 44px);
   min-height:0;
@@ -1093,16 +1093,35 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     }
 
     // --- URL ROOM AUTO-JOIN ENGINE ---
-    async function checkUrlRoomJoin() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const roomFromUrl = urlParams.get('room');
+    let lastHandledHashRoute = '';
 
+    async function checkUrlRoomJoin() {
+      const route = window.location.hash.replace(/^#\\/?/, '').split('/');
+      const routeType = route[0] || '';
+      const routeValue = route[1] || '';
+      const legacyRoom = new URLSearchParams(window.location.search).get('room');
+
+      if (routeType === 'play' && routeValue === 'bot') {
+        if (!isCpuMode && lastHandledHashRoute !== 'play/bot') {
+          lastHandledHashRoute = 'play/bot';
+          await startCpuGame();
+        }
+        return;
+      }
+
+      const roomFromUrl = routeType === 'play' && /^\\d{6}$/.test(routeValue) ? routeValue : legacyRoom;
       if (roomFromUrl && roomFromUrl.length === 6 && currentRoomCode !== roomFromUrl) {
+        lastHandledHashRoute = 'play/' + roomFromUrl;
         await joinRoomByCode(roomFromUrl);
-      } else if (!currentRoomCode && !isCpuMode) {
+      } else if (!roomFromUrl && !currentRoomCode && !isCpuMode) {
+        lastHandledHashRoute = '';
         showScreen('lobbyScreen');
       }
     }
+
+    window.addEventListener('hashchange', () => {
+      if (currentUser && userProfile) checkUrlRoomJoin();
+    });
 
     // --- CLEANUP AND DECK ENGINE ---
     async function leaveCurrentRoom() {
@@ -1193,7 +1212,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     }
 
     // --- CPU SOLO MODE ENGINE ---
-    document.getElementById('playVsCpuBtn').onclick = async () => {
+    async function startCpuGame() {
       if (!currentUser || !userProfile) return alert("Please log in first.");
       isCpuMode = true;
       
@@ -1220,9 +1239,11 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
         ]
       };
 
+      setHashRoute('play/bot');
       showScreen('gameScreen');
       renderGame(cpuGame);
-    };
+    }
+    document.getElementById('playVsCpuBtn').onclick = startCpuGame;
 
     // CREATE ROOM & JOIN HANDLERS
     document.getElementById('createRoomBtn').onclick = async () => {
@@ -1272,12 +1293,21 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
         }
 
         const roomData = snapshot.val();
+        const players = roomData.players || [];
+        const alreadyInRoom = players.some(p => p.id === currentUser.uid);
+        if (roomData.status === "playing") {
+          if (!alreadyInRoom) {
+            isTransitioning = false;
+            return alert("That game has already started.");
+          }
+          currentRoomCode = code;
+          enterRoom(code);
+          return;
+        }
         if (roomData.status !== "waiting") {
           isTransitioning = false;
-          return alert("Game already in progress.");
+          return alert("That room is no longer available.");
         }
-
-        const players = roomData.players || [];
         if (players.length >= 4 && !players.some(p => p.id === currentUser.uid)) {
           isTransitioning = false;
           return alert("Room is full.");
@@ -1313,6 +1343,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
       }
 
       currentRoomCode = code;
+      setHashRoute('play/' + code);
       showScreen('waitingScreen');
       document.getElementById('displayRoomCode').innerText = code;
 
@@ -1360,7 +1391,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     }
 
     document.getElementById('copyInviteLinkBtn').onclick = () => {
-      const inviteUrl = `${window.location.origin}${window.location.pathname}?room=${currentRoomCode}`;
+      const inviteUrl = `${window.location.origin}${window.location.pathname}#/play/${currentRoomCode}`;
       navigator.clipboard.writeText(inviteUrl).then(() => {
         alert("Invite link copied to clipboard!");
       }).catch(err => {
@@ -1404,7 +1435,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
       }
       currentRoomCode = null;
       isCpuMode = false;
-      window.history.replaceState({}, document.title, window.location.pathname);
+      setHashRoute('');
       showScreen('lobbyScreen');
     }
 
@@ -1959,8 +1990,16 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
 
     function showScreen(id) {
       ['authScreen', 'lobbyScreen', 'waitingScreen', 'gameScreen', 'resultsScreen'].forEach(s => {
-        document.getElementById(s).style.display = s === id ? 'block' : 'none';
+        const screen = document.getElementById(s);
+        screen.style.display = s === id ? (s === 'gameScreen' ? 'flex' : 'block') : 'none';
       });
+    }
+
+    function setHashRoute(route) {
+      const nextHash = route ? '#/' + route : '';
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.search + nextHash);
+      }
     }
   </script>
 </body>
