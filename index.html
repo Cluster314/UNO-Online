@@ -1096,7 +1096,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     let lastHandledHashRoute = '';
 
     async function checkUrlRoomJoin() {
-      const route = window.location.hash.replace(/^#\\/?/, '').split('/');
+      const route = window.location.hash.replace(/^#\/?/, '').split('/');
       const routeType = route[0] || '';
       const routeValue = route[1] || '';
       const legacyRoom = new URLSearchParams(window.location.search).get('room');
@@ -1109,7 +1109,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
         return;
       }
 
-      const roomFromUrl = routeType === 'play' && /^\\d{6}$/.test(routeValue) ? routeValue : legacyRoom;
+      const roomFromUrl = routeType === 'play' && /^\d{6}$/.test(routeValue) ? routeValue : legacyRoom;
       if (roomFromUrl && roomFromUrl.length === 6 && currentRoomCode !== roomFromUrl) {
         lastHandledHashRoute = 'play/' + roomFromUrl;
         await joinRoomByCode(roomFromUrl);
