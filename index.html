@@ -570,7 +570,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
 /* MAKE THE LOBBY USE THE FULL AVAILABLE SCREEN */
 @media (min-width:851px) {
   #lobbyScreen {
-    display:flex !important;
+    display:flex;
     flex-direction:column;
     width:100%;
     height:calc(100vh - 44px);
@@ -1096,22 +1096,24 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     let lastHandledHashRoute = '';
 
     async function checkUrlRoomJoin() {
+      const route = window.location.hash.replace(/^#\/?/, '').split('/');
+      const routeType = route[0] || '';
+      const routeValue = route[1] || '';
+      const roomFromHash = routeType === 'play' && /^\d{6}$/.test(routeValue) ? routeValue : null;
+      const botFromHash = routeType === 'play' && routeValue === 'bot';
       const params = new URLSearchParams(window.location.search);
-      const roomFromUrl = params.get('room');
-      const botFromUrl = params.get('bot') === '1';
-      const hashRoute = window.location.hash.replace(/^#\/?/, '').split('/');
-      const legacyRoom = hashRoute[0] === 'play' && /^\d{6}$/.test(hashRoute[1] || '') ? hashRoute[1] : null;
-      const legacyBot = hashRoute[0] === 'play' && hashRoute[1] === 'bot';
+      const legacyRoom = params.get('room');
+      const legacyBot = params.get('bot') === '1';
 
-      if (!isPlayPage && (roomFromUrl || botFromUrl || legacyRoom || legacyBot)) {
-        const destination = botFromUrl || legacyBot
-          ? 'play.html?bot=1'
-          : 'play.html?room=' + (roomFromUrl || legacyRoom);
+      if (!isPlayPage && (roomFromHash || botFromHash || legacyRoom || legacyBot)) {
+        const destination = botFromHash || legacyBot
+          ? 'play.html#/play/bot'
+          : 'play.html#/play/' + (roomFromHash || legacyRoom);
         window.location.replace(destination);
         return;
       }
 
-      if (botFromUrl || legacyBot) {
+      if (botFromHash || legacyBot) {
         if (!isCpuMode && lastHandledHashRoute !== 'play/bot') {
           lastHandledHashRoute = 'play/bot';
           await startCpuGame();
@@ -1119,7 +1121,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
         return;
       }
 
-      const code = roomFromUrl || legacyRoom;
+      const code = roomFromHash || legacyRoom;
       if (code && /^\d{6}$/.test(code) && currentRoomCode !== code) {
         lastHandledHashRoute = 'play/' + code;
         await joinRoomByCode(code);
@@ -1256,7 +1258,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     const isPlayPage = window.location.pathname.endsWith('/play.html');
     document.getElementById('playVsCpuBtn').onclick = () => {
       if (isPlayPage) startCpuGame();
-      else window.location.href = 'play.html?bot=1';
+      else window.location.href = 'play.html#/play/bot';
     };
 
     // CREATE ROOM & JOIN HANDLERS
@@ -1406,7 +1408,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
 
     document.getElementById('copyInviteLinkBtn').onclick = () => {
       const basePath = window.location.pathname.replace(/play\.html$/, '').replace(/\/$/, '');
-      const inviteUrl = `${window.location.origin}${basePath}/play.html?room=${currentRoomCode}`;
+      const inviteUrl = `${window.location.origin}${basePath}/play.html#/play/${currentRoomCode}`;
       navigator.clipboard.writeText(inviteUrl).then(() => {
         alert("Invite link copied to clipboard!");
       }).catch(err => {
@@ -2015,10 +2017,17 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     }
 
     function setHashRoute(route) {
-      if (!route || isPlayPage) return;
-      const parts = route.split('/');
-      const destination = parts[1] === 'bot' ? 'play.html?bot=1' : 'play.html?room=' + parts[1];
-      window.location.href = destination;
+      if (!route) return;
+      if (!isPlayPage) {
+        const parts = route.split('/');
+        const destination = parts[1] === 'bot' ? 'play.html#/play/bot' : 'play.html#/play/' + parts[1];
+        window.location.href = destination;
+        return;
+      }
+      const nextHash = '#/' + route;
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.search + nextHash);
+      }
     }
   </script>
 </body>
