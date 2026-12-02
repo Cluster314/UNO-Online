@@ -9,10 +9,10 @@
   <p>Opening UNO Online…</p>
   <script>
     const base = '/UNO-Online';
-    const route = location.pathname.replace(base, '').replace(/^\\/+|\\/+$/g, '');
-    const match = route.match(/^play\\/(bot|\\d{6})$/);
-    if (match) {
-      location.replace(base + '/#/play/' + match[1]);
+    const parts = location.pathname.slice(base.length).split('/').filter(Boolean);
+    const value = parts[1] || '';
+    if (parts.length === 2 && parts[0] === 'play' && (value === 'bot' || /^[0-9]{6}$/.test(value))) {
+      location.replace(base + '/#/play/' + value);
     } else {
       location.replace(base + '/');
     }
