@@ -856,6 +856,9 @@ body {
   background-size: auto !important;
 }
 
+
+#leaveGameBtn { flex:0 0 auto; }
+@media(max-width:600px){#leaveGameBtn{padding:8px 11px;font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -998,6 +1001,7 @@ body {
     <div id="announcementBanner" class="announcement-banner"></div>
 
     <div class="game-header">
+      <button id="leaveGameBtn" style="width:auto;margin:0;padding:10px 16px;background:linear-gradient(100deg,#b83245,#e74c3c)">Leave Game</button>
       <div>Room: <strong id="gameRoomCode">------</strong></div>
       <div>Active Color: <strong id="activeColorDisplay" style="color:#fbc531">RED</strong></div>
     </div>
@@ -1453,10 +1457,25 @@ body {
         const players = roomData.players || [];
         const alreadyInRoom = players.some(p => p.id === currentUser.uid);
         if (roomData.status === "playing") {
-          if (!alreadyInRoom) {
+          const existingPlayer = players.find(p => p.id === currentUser.uid);
+          if (!existingPlayer) {
             isTransitioning = false;
             return alert("That game has already started.");
           }
+          if (existingPlayer.rejoinUntil && Date.now() > existingPlayer.rejoinUntil) {
+            isTransitioning = false;
+            return alert("Your 10-second rejoin window has expired.");
+          }
+          await runTransaction(roomRef, room => {
+            if (!room || !room.players) return room;
+            const player = room.players.find(p => p.id === currentUser.uid);
+            if (player) {
+              delete player.rejoinUntil;
+              delete player.leftAt;
+            }
+            return room;
+          });
+          await update(ref(db, `users/${currentUser.uid}`), { currentRoom: code });
           currentRoomCode = code;
           enterRoom(code);
           return;
@@ -1575,6 +1594,46 @@ body {
         }
         return room;
       });
+    };
+
+    document.getElementById('leaveGameBtn').onclick = async () => {
+      if (isCpuMode) {
+        isCpuMode = false;
+        cpuGame = null;
+        leaveLobbyUI();
+        return;
+      }
+      if (!currentRoomCode || !currentUser) {
+        leaveLobbyUI();
+        return;
+      }
+      const code = currentRoomCode;
+      try {
+        await runTransaction(ref(db, `rooms/${code}`), room => {
+          if (!room || !room.players) return room;
+          const player = room.players.find(p => p.id === currentUser.uid);
+          if (player) {
+            player.leftAt = Date.now();
+            player.rejoinUntil = Date.now() + 10000;
+          }
+          return room;
+        });
+        await update(ref(db, `users/${currentUser.uid}`), { currentRoom: null });
+      } catch (err) {
+        console.error("Could not save rejoin window:", err);
+      }
+      if (roomListener) {
+        roomListener();
+        roomListener = null;
+      }
+      currentRoomCode = null;
+      if (unoPenaltyTimer) {
+        clearTimeout(unoPenaltyTimer);
+        unoPenaltyTimer = null;
+      }
+      isCpuMode = false;
+      setHashRoute('');
+      showScreen('lobbyScreen');
     };
 
     document.getElementById('leaveRoomBtn').onclick = async () => {
