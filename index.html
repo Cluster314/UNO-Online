@@ -744,6 +744,108 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
 #gameScreen .table-area {
   border-radius: 28px !important;
 }
+
+/* ARCADE V2: animated atmosphere and game polish */
+:root{--neon-blue:#35d8ff;--neon-gold:#ffe36b}
+html,body{background-color:#050b16}
+body{
+ background-image:radial-gradient(ellipse at 50% -15%,rgba(40,130,255,.25),transparent 48%),radial-gradient(ellipse at 4% 65%,rgba(0,220,190,.11),transparent 30%),radial-gradient(ellipse at 96% 72%,rgba(190,65,255,.12),transparent 30%),linear-gradient(135deg,#050b16,#0b1730 52%,#080d1d);
+ background-attachment:fixed
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;
+ background-image:radial-gradient(rgba(130,205,255,.65) .8px,transparent .8px);background-size:27px 27px
+}
+.screen{
+ isolation:isolate;animation:screenArrival .5s cubic-bezier(.2,.8,.2,1) both;
+ background:radial-gradient(ellipse at 50% 0%,rgba(43,116,180,.18),transparent 55%),linear-gradient(145deg,rgba(17,31,54,.98),rgba(7,15,30,.99))
+}
+.screen:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.25;
+ background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.04) 48%,transparent 72%);
+ background-size:220% 100%;animation:panelShimmer 9s ease-in-out infinite
+}
+@keyframes screenArrival{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes panelShimmer{0%,100%{background-position:150% 0}50%{background-position:-80% 0}}
+h1,h2{letter-spacing:2px;text-transform:uppercase}
+h1{background:linear-gradient(90deg,#fff,#b9efff 48%,#fff);color:transparent;background-clip:text}
+.lobby-banner{perspective:800px;gap:clamp(10px,2vw,20px)}
+.lobby-banner .uno-card{
+ border-radius:13px;box-shadow:0 12px 0 rgba(0,0,0,.2),0 18px 28px rgba(0,0,0,.45),0 0 22px rgba(60,180,255,.13);
+ animation:cardFloatV2 3.2s ease-in-out infinite
+}
+.lobby-banner .uno-card:nth-child(2){animation-delay:-.8s}
+.lobby-banner .uno-card:nth-child(3){animation-delay:-1.6s}
+.lobby-banner .uno-card:nth-child(4){animation-delay:-2.4s}
+@keyframes cardFloatV2{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-15px) rotate(7deg)}}
+.dashboard-panel{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.dashboard-panel:hover{transform:translateY(-3px);border-color:rgba(53,216,255,.42);box-shadow:0 18px 42px rgba(0,0,0,.3),0 0 24px rgba(53,216,255,.07)}
+.stat-box{transition:transform .2s ease,background .2s ease}
+.stat-box:hover{transform:translateY(-4px) scale(1.025);background:linear-gradient(145deg,#30496c,#20344f)}
+button{position:relative;overflow:hidden;isolation:isolate}
+button:after{
+ content:"";position:absolute;top:-60%;left:-75%;width:45%;height:220%;transform:rotate(22deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:left .55s ease;z-index:-1
+}
+button:hover:after{left:140%}
+button:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 8px 0 rgba(0,0,0,.2),0 14px 25px rgba(0,0,0,.3),0 0 18px rgba(53,216,255,.12)}
+button:active{transform:translateY(1px) scale(.99)}
+#playVsCpuBtn{background:linear-gradient(100deg,#8e44ad,#bd55d8)!important}
+#createRoomBtn{background:linear-gradient(100deg,#159957,#38c979)!important}
+#logoutBtn{background:linear-gradient(100deg,#46566b,#718093)!important}
+#gameScreen{background:radial-gradient(ellipse at 50% 48%,rgba(15,100,90,.12),transparent 50%),linear-gradient(145deg,#101c30,#07101e)}
+#gameScreen .game-header{
+ border-radius:16px;box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.24);
+ background:linear-gradient(100deg,rgba(13,34,57,.96),rgba(27,55,81,.96),rgba(13,34,57,.96))
+}
+#gameScreen .table-area{
+ position:relative;isolation:isolate;overflow:visible;border:9px solid #704323;outline:2px solid rgba(255,218,155,.32);
+ background:radial-gradient(ellipse at 50% 45%,#21836a 0%,#12614f 46%,#083a35 100%);
+ box-shadow:inset 0 0 0 3px rgba(255,210,145,.22),inset 0 0 42px rgba(0,0,0,.4),0 18px 35px rgba(0,0,0,.42),0 0 30px rgba(27,218,177,.12);
+ animation:tableBreath 5s ease-in-out infinite
+}
+#gameScreen .table-area:before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.1);border-radius:20px;pointer-events:none;z-index:-1}
+@keyframes tableBreath{0%,100%{box-shadow:inset 0 0 0 3px rgba(255,210,145,.22),inset 0 0 42px rgba(0,0,0,.4),0 18px 35px rgba(0,0,0,.42),0 0 24px rgba(27,218,177,.08)}50%{box-shadow:inset 0 0 0 3px rgba(255,210,145,.3),inset 0 0 42px rgba(0,0,0,.4),0 18px 35px rgba(0,0,0,.42),0 0 42px rgba(27,218,177,.2)}}
+#gameScreen .table-area p{color:#d8fff4;text-shadow:0 2px 8px #001b17;font-family:'Barlow Condensed','Segoe UI',sans-serif}
+#gameScreen .uno-card{border:4px solid #fff;border-radius:12px;box-shadow:0 9px 0 rgba(0,0,0,.22),0 15px 25px rgba(0,0,0,.42);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease}
+#gameScreen .table-area .uno-card{animation:tableCardPop .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tableCardPop{from{opacity:0;transform:translateY(18px) rotate(-9deg) scale(.82)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+#gameScreen .hand-container{background:linear-gradient(180deg,rgba(5,14,27,.16),rgba(4,11,22,.72));border:1px solid rgba(96,184,255,.24);box-shadow:inset 0 12px 35px rgba(0,0,0,.26),0 8px 22px rgba(0,0,0,.16)}
+#gameScreen .hand-container .uno-card{transform-origin:50% 100%;animation:dealCard .42s cubic-bezier(.16,.85,.25,1) both;animation-delay:calc(var(--card-index,0)*35ms)}
+#gameScreen .hand-container .uno-card:nth-child(1){--card-index:0}
+#gameScreen .hand-container .uno-card:nth-child(2){--card-index:1}
+#gameScreen .hand-container .uno-card:nth-child(3){--card-index:2}
+#gameScreen .hand-container .uno-card:nth-child(4){--card-index:3}
+#gameScreen .hand-container .uno-card:nth-child(5){--card-index:4}
+#gameScreen .hand-container .uno-card:nth-child(6){--card-index:5}
+#gameScreen .hand-container .uno-card:nth-child(7){--card-index:6}
+#gameScreen .hand-container .uno-card:nth-child(8){--card-index:7}
+#gameScreen .hand-container .uno-card:nth-child(9){--card-index:8}
+#gameScreen .hand-container .uno-card:nth-child(10){--card-index:9}
+#gameScreen .hand-container .uno-card:nth-child(11){--card-index:10}
+#gameScreen .hand-container .uno-card:nth-child(12){--card-index:11}
+#gameScreen .hand-container .uno-card:nth-child(13){--card-index:12}
+@keyframes dealCard{from{opacity:0;transform:translateY(38px) rotate(9deg) scale(.78)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+#gameScreen .hand-container .uno-card:hover{transform:translateY(-18px) rotate(0) scale(1.08);z-index:12;filter:brightness(1.13);box-shadow:0 16px 28px rgba(0,0,0,.5),0 0 22px rgba(53,216,255,.2)}
+#gameScreen .player-badge{border-radius:12px;padding:8px 14px;background:linear-gradient(145deg,#172b45,#101e32);box-shadow:0 5px 12px rgba(0,0,0,.2);transition:transform .2s ease,box-shadow .2s ease}
+#gameScreen .player-badge.active-turn{animation:turnPulse 1.8s ease-in-out infinite;border:1px solid var(--neon-gold)}
+@keyframes turnPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(255,227,107,.1),0 0 12px rgba(255,227,107,.14)}50%{transform:scale(1.035);box-shadow:0 0 0 4px rgba(255,227,107,.1),0 0 24px rgba(255,227,107,.32)}}
+#gameScreen .announcement-banner{border:1px solid rgba(255,226,107,.45);background:linear-gradient(100deg,#8c2d28,#bd493e,#8c2d28);background-size:200% 100%;animation:bannerSweep 3s linear infinite,announceIn .35s ease both}
+@keyframes bannerSweep{to{background-position:200% 0}}
+@keyframes announceIn{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+#gameScreen .uno-btn{background:linear-gradient(110deg,#ffcf36,#ff9f1a);color:#1b2430;font-weight:1000;box-shadow:0 5px 0 #a96a0b,0 10px 20px rgba(255,180,30,.2)}
+#gameScreen .uno-btn.active{background:linear-gradient(110deg,#20c879,#76e6a8);color:#062b1b;box-shadow:0 5px 0 #087444,0 0 22px rgba(32,200,121,.3)}
+#gameScreen #drawDeckBtn:hover{transform:translateY(-9px) rotate(-5deg) scale(1.06);filter:brightness(1.15)}
+#waitingScreen #displayRoomCode{display:inline-block;padding:10px 22px;border-radius:14px;background:linear-gradient(145deg,#263b5a,#111e32);border:1px solid rgba(255,212,71,.55);box-shadow:0 0 28px rgba(255,212,71,.12),inset 0 1px rgba(255,255,255,.12);letter-spacing:8px;animation:codeGlow 2.5s ease-in-out infinite}
+@keyframes codeGlow{50%{box-shadow:0 0 35px rgba(255,212,71,.28),inset 0 1px rgba(255,255,255,.12)}}
+#resultsScreen h2{color:#ffe36b;font-size:clamp(2rem,5vw,3.4rem);animation:winnerPop .6s cubic-bezier(.2,.9,.3,1) both}
+@keyframes winnerPop{from{opacity:0;transform:translateY(15px) scale(.8)}to{opacity:1;transform:none}}
+#resultsScreen .results-table{overflow:hidden;border-radius:14px;background:rgba(8,18,32,.7);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#resultsScreen .results-table th{background:linear-gradient(100deg,#153b5b,#1b2e49);color:#9feaff}
+#resultsScreen .results-table td{background:rgba(23,43,67,.65)}
+#resultsScreen .results-table tbody tr:first-child td{color:#ffe36b;font-weight:900}
+@media(max-width:600px){.lobby-banner .uno-card{width:clamp(48px,13vw,64px);height:clamp(72px,19vw,96px)}#gameScreen .table-area{border-width:6px}#gameScreen .hand-container .uno-card:hover{transform:translateY(-10px) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
