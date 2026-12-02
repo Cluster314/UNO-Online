@@ -846,6 +846,16 @@ button:active{transform:translateY(1px) scale(.99)}
 #resultsScreen .results-table tbody tr:first-child td{color:#ffe36b;font-weight:900}
 @media(max-width:600px){.lobby-banner .uno-card{width:clamp(48px,13vw,64px);height:clamp(72px,19vw,96px)}#gameScreen .table-area{border-width:6px}#gameScreen .hand-container .uno-card:hover{transform:translateY(-10px) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* REMOVE THE HEAVY BACKGROUND GRID */
+body {
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(39,110,170,.22), transparent 58%),
+    radial-gradient(ellipse at 85% 85%, rgba(20,100,90,.10), transparent 38%),
+    #070b16 !important;
+  background-size: auto !important;
+}
+
 </style>
 </head>
 <body>
