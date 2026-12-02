@@ -619,87 +619,125 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
   margin-right:5px;
 }
 
-/* Keep the entire active game visible without page scrolling */
+/* Keep the game centered and make cards comfortably readable */
 #gameScreen {
   display:none;
   flex-direction:column;
-  height:calc(100vh - 44px);
+  width:min(1480px, calc(100vw - 44px));
+  height:calc(100dvh - 44px);
   min-height:0;
-  padding:clamp(8px,1.5vh,16px) clamp(10px,2vw,24px);
-  gap:clamp(4px,.8vh,9px);
+  margin:0 auto;
+  padding:clamp(10px,1.5vh,18px) clamp(12px,2vw,28px);
+  gap:clamp(5px,.9vh,10px);
   overflow:hidden;
 }
 #gameScreen .announcement-banner {flex:0 0 auto;margin:0;padding:5px 10px}
 #gameScreen .game-header {
   flex:0 0 auto;
   margin:0;
-  padding:clamp(6px,1vh,10px) clamp(10px,1.5vw,18px);
-  font-size:clamp(.82rem,1.7vh,1rem);
+  padding:clamp(7px,1vh,11px) clamp(12px,1.5vw,20px);
+  font-size:clamp(.85rem,1.7vh,1rem);
 }
 #gameScreen .players-status {
   flex:0 0 auto;
-  gap:6px;
+  justify-content:center;
+  width:100%;
+  gap:7px;
   margin:0;
 }
-#gameScreen .player-badge {padding:4px 10px;font-size:clamp(.72rem,1.4vh,.88rem)}
+#gameScreen .player-badge {padding:5px 11px;font-size:clamp(.76rem,1.4vh,.92rem)}
 #gameScreen .table-area {
-  flex:0 0 clamp(125px,24vh,205px);
+  flex:0 0 clamp(160px,27vh,230px);
+  width:100%;
+  min-width:0;
   min-height:0;
-  gap:clamp(18px,5vw,55px);
-  margin:0;
-  padding:8px 14px;
+  align-self:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(28px,6vw,76px);
+  margin:0 auto;
+  padding:10px 18px;
+  position:relative;
+  left:auto;
+  right:auto;
+  transform:none;
+}
+#gameScreen .table-area > div {
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
 }
 #gameScreen .table-area .uno-card {
-  width:clamp(48px,6vw,68px);
-  height:clamp(72px,10vh,102px);
+  width:clamp(76px,7vw,96px);
+  height:clamp(114px,16vh,144px);
   border-width:3px;
 }
-#gameScreen .table-area .uno-card::before {
-  width:70%;
-  height:70%;
-}
-#gameScreen .table-area .card-value {font-size:clamp(1.3rem,3vh,2rem)}
-#gameScreen .action-bar {flex:0 0 auto;margin:0;gap:8px}
+#gameScreen .table-area .uno-card::before {width:70%;height:70%}
+#gameScreen .table-area .card-value {font-size:clamp(1.8rem,3.2vh,2.5rem)}
+#gameScreen .action-bar {flex:0 0 auto;justify-content:center;margin:0;gap:9px}
 #gameScreen .action-bar button {
-  min-width:110px;
-  padding:6px 14px;
+  min-width:116px;
+  padding:7px 15px;
   margin:0;
-  font-size:.9rem;
+  font-size:.95rem;
 }
-#gameScreen > h3 {flex:0 0 auto;margin:0;font-size:1.15rem}
+#gameScreen > h3 {flex:0 0 auto;margin:0;font-size:1.2rem}
 #gameScreen .hand-container {
   flex:1 1 0;
+  width:100%;
+  min-width:0;
   min-height:0;
-  margin:0;
-  padding:8px;
-  gap:6px;
+  margin:0 auto;
+  padding:10px;
+  gap:9px;
+  justify-content:center;
   align-content:center;
   align-items:center;
+  flex-wrap:wrap;
   overflow:hidden;
 }
 #gameScreen .hand-container .uno-card {
-  width:clamp(42px,5vw,62px);
-  height:clamp(63px,9vh,93px);
+  flex:0 0 auto;
+  width:clamp(62px,5.5vw,78px);
+  height:clamp(93px,13vh,117px);
   border-width:2px;
 }
 #gameScreen .hand-container .uno-card::before {width:70%;height:70%}
-#gameScreen .hand-container .uno-card .card-value {font-size:clamp(1.1rem,2.5vh,1.7rem)}
+#gameScreen .hand-container .uno-card .card-value {font-size:clamp(1.5rem,2.7vh,2rem)}
 #gameScreen .game-credits {display:none}
 @media(max-width:850px) {
   #gameScreen {
+    width:calc(100vw - 16px);
     height:calc(100dvh - 16px);
     min-height:0;
     padding:8px;
-    gap:5px;
+    gap:6px;
   }
-  #gameScreen .table-area {flex-basis:clamp(112px,20vh,160px)}
-  #gameScreen .hand-container {gap:4px;padding:5px}
+  #gameScreen .table-area {
+    flex-basis:clamp(145px,23vh,190px);
+    gap:clamp(20px,7vw,42px);
+    padding:8px;
+  }
+  #gameScreen .table-area .uno-card {
+    width:clamp(62px,12vw,78px);
+    height:clamp(93px,18vw,117px);
+  }
+  #gameScreen .hand-container {gap:6px;padding:6px}
   #gameScreen .hand-container .uno-card {
-    width:clamp(34px,9vw,48px);
-    height:clamp(51px,13.5vw,72px);
+    width:clamp(48px,10vw,62px);
+    height:clamp(72px,15vw,93px);
   }
   #gameScreen .players-status {gap:4px}
-  #gameScreen .player-badge {padding:3px 7px;font-size:.7rem}
+  #gameScreen .player-badge {padding:3px 7px;font-size:.72rem}
+}
+@media(max-width:420px) {
+  #gameScreen .table-area {gap:16px}
+  #gameScreen .table-area .uno-card {width:58px;height:87px}
+  #gameScreen .hand-container {gap:4px}
+  #gameScreen .hand-container .uno-card {width:44px;height:66px}
 }
 
   </style>
