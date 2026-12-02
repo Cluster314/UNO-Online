@@ -1437,7 +1437,7 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
 
     document.getElementById('copyInviteLinkBtn').onclick = () => {
       const basePath = window.location.pathname.replace(/play\.html$/, '').replace(/\/$/, '');
-      const inviteUrl = `${window.location.origin}${basePath}/play.html#/play/${currentRoomCode}`;
+      const inviteUrl = `${window.location.origin}${basePath}/#/play/${currentRoomCode}`;
       navigator.clipboard.writeText(inviteUrl).then(() => {
         alert("Invite link copied to clipboard!");
       }).catch(err => {
@@ -1471,10 +1471,6 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     };
 
     function leaveLobbyUI() {
-      if (isPlayPage) {
-        window.location.href = 'index.html';
-        return;
-      }
       if (roomListener) {
         roomListener();
         roomListener = null;
