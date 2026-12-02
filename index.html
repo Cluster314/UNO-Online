@@ -591,6 +591,117 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
   }
 }
 
+  
+
+/* CLEAN RULES + NO-SCROLL GAME LAYOUT */
+#lobbyScreen .guide-list,
+.guide-list {
+  display:flex !important;
+  flex-direction:column;
+  grid-template-columns:none !important;
+  gap:5px;
+  font-size:clamp(.78rem,1.45vh,.9rem);
+  line-height:1.15;
+}
+#lobbyScreen .guide-list li,
+.guide-list li {
+  display:block;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  white-space:normal;
+}
+#lobbyScreen .guide-list li span,
+.guide-list li span {
+  display:inline;
+  min-width:0;
+  margin-right:5px;
+}
+
+/* Keep the entire active game visible without page scrolling */
+#gameScreen {
+  display:flex !important;
+  flex-direction:column;
+  height:calc(100vh - 44px);
+  min-height:0;
+  padding:clamp(8px,1.5vh,16px) clamp(10px,2vw,24px);
+  gap:clamp(4px,.8vh,9px);
+  overflow:hidden;
+}
+#gameScreen .announcement-banner {flex:0 0 auto;margin:0;padding:5px 10px}
+#gameScreen .game-header {
+  flex:0 0 auto;
+  margin:0;
+  padding:clamp(6px,1vh,10px) clamp(10px,1.5vw,18px);
+  font-size:clamp(.82rem,1.7vh,1rem);
+}
+#gameScreen .players-status {
+  flex:0 0 auto;
+  gap:6px;
+  margin:0;
+}
+#gameScreen .player-badge {padding:4px 10px;font-size:clamp(.72rem,1.4vh,.88rem)}
+#gameScreen .table-area {
+  flex:0 0 clamp(125px,24vh,205px);
+  min-height:0;
+  gap:clamp(18px,5vw,55px);
+  margin:0;
+  padding:8px 14px;
+}
+#gameScreen .table-area .uno-card {
+  width:clamp(48px,6vw,68px);
+  height:clamp(72px,10vh,102px);
+  border-width:3px;
+}
+#gameScreen .table-area .uno-card::before {
+  width:70%;
+  height:70%;
+}
+#gameScreen .table-area .card-value {font-size:clamp(1.3rem,3vh,2rem)}
+#gameScreen .action-bar {flex:0 0 auto;margin:0;gap:8px}
+#gameScreen .action-bar button {
+  min-width:110px;
+  padding:6px 14px;
+  margin:0;
+  font-size:.9rem;
+}
+#gameScreen > h3 {flex:0 0 auto;margin:0;font-size:1.15rem}
+#gameScreen .hand-container {
+  flex:1 1 0;
+  min-height:0;
+  margin:0;
+  padding:8px;
+  gap:6px;
+  align-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+#gameScreen .hand-container .uno-card {
+  width:clamp(42px,5vw,62px);
+  height:clamp(63px,9vh,93px);
+  border-width:2px;
+}
+#gameScreen .hand-container .uno-card::before {width:70%;height:70%}
+#gameScreen .hand-container .uno-card .card-value {font-size:clamp(1.1rem,2.5vh,1.7rem)}
+#gameScreen .game-credits {display:none}
+@media(max-width:850px) {
+  #gameScreen {
+    height:calc(100dvh - 16px);
+    min-height:0;
+    padding:8px;
+    gap:5px;
+  }
+  #gameScreen .table-area {flex-basis:clamp(112px,20vh,160px)}
+  #gameScreen .hand-container {gap:4px;padding:5px}
+  #gameScreen .hand-container .uno-card {
+    width:clamp(34px,9vw,48px);
+    height:clamp(51px,13.5vw,72px);
+  }
+  #gameScreen .players-status {gap:4px}
+  #gameScreen .player-badge {padding:3px 7px;font-size:.7rem}
+}
+
   </style>
 </head>
 <body>
