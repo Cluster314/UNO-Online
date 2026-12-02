@@ -2213,8 +2213,7 @@ body {
     }
 
     function setHashRoute(route) {
-      if (!route) return;
-      const nextHash = '#/' + route;
+      const nextHash = route ? '#/' + route : '#/';
       if (window.location.hash !== nextHash) {
         window.history.replaceState({}, document.title, window.location.pathname + window.location.search + nextHash);
       }
