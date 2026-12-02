@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Opening UNO Online…</title>
+</head>
+<body>
+  <p>Opening UNO Online…</p>
+  <script>
+    const base = '/UNO-Online';
+    const route = location.pathname.replace(base, '').replace(/^\\/+|\\/+$/g, '');
+    const match = route.match(/^play\\/(bot|\\d{6})$/);
+    if (match) {
+      location.replace(base + '/#/play/' + match[1]);
+    } else {
+      location.replace(base + '/');
+    }
+  </script>
+</body>
+</html>
