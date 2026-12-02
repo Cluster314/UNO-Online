@@ -460,7 +460,112 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
   .results-table th,.results-table td {padding:9px 5px}
 }
 
-</style>
+
+
+/* FIT THE ENTIRE LOBBY HOMEPAGE ON SCREEN */
+#lobbyScreen {
+  height:calc(100vh - 44px);
+  min-height:0;
+  padding:clamp(10px,1.4vh,18px) clamp(14px,2vw,28px);
+  gap:clamp(5px,1vh,12px);
+  justify-content:flex-start;
+  overflow:hidden;
+}
+#lobbyScreen .lobby-banner {
+  min-height:0;
+  height:clamp(48px,8vh,76px);
+  margin:0 auto;
+  gap:clamp(6px,1.2vw,16px);
+}
+#lobbyScreen .lobby-banner .uno-card {
+  width:clamp(34px,4vw,48px);
+  height:clamp(50px,7vh,70px);
+  border-width:2px;
+}
+#lobbyScreen .lobby-banner .uno-card::before {
+  width:68%;
+  height:68%;
+}
+#lobbyScreen .lobby-banner .card-value {font-size:clamp(1rem,1.7vw,1.35rem)}
+#lobbyScreen > h1 {
+  font-size:clamp(2rem,4.2vh,3.2rem);
+  line-height:1;
+  margin:0;
+}
+#lobbyScreen .lobby-grid {
+  flex:1;
+  min-height:0;
+  margin:clamp(5px,1vh,10px) 0 0;
+  gap:clamp(10px,1.5vw,20px);
+}
+#lobbyScreen .dashboard-panel {
+  min-height:0;
+  padding:clamp(10px,1.5vh,18px) clamp(12px,1.5vw,20px);
+  gap:clamp(7px,1vh,12px);
+  overflow:hidden;
+}
+#lobbyScreen .dashboard-panel > div {min-height:0}
+#lobbyScreen .dashboard-panel h3 {
+  font-size:clamp(1.05rem,2.2vh,1.45rem);
+  padding-bottom:6px;
+  margin:0;
+}
+#lobbyScreen .profile-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(5px,.7vw,9px);
+  margin:clamp(6px,1vh,10px) 0;
+}
+#lobbyScreen .stat-box {
+  min-height:0;
+  padding:clamp(5px,.9vh,9px) 5px;
+}
+#lobbyScreen .stat-box span {font-size:clamp(.62rem,.9vw,.76rem)}
+#lobbyScreen .stat-box strong {
+  font-size:clamp(1.15rem,2.5vh,1.65rem);
+  margin-top:1px;
+}
+#lobbyScreen .xp-panel {
+  margin:4px 0 0;
+  padding:clamp(7px,1vh,11px);
+}
+#lobbyScreen .xp-heading {font-size:clamp(.68rem,1.2vh,.82rem)}
+#lobbyScreen .xp-track {height:10px;margin-top:5px}
+#lobbyScreen .xp-next {font-size:.68rem;margin-top:3px}
+#lobbyScreen .lobby-controls {gap:clamp(4px,.7vh,8px)}
+#lobbyScreen .lobby-controls button {
+  min-height:0;
+  height:clamp(34px,5.2vh,46px);
+  padding:5px 10px;
+  margin:0;
+  font-size:clamp(.88rem,1.8vh,1.08rem);
+}
+#lobbyScreen .guide-panel {gap:6px}
+#lobbyScreen .guide-panel h3 {font-size:clamp(1.05rem,2.2vh,1.4rem);padding-bottom:5px}
+#lobbyScreen .guide-list {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px 8px;
+  font-size:clamp(.72rem,1.45vh,.88rem);
+  line-height:1.12;
+}
+#lobbyScreen .guide-list li {padding:5px 7px}
+#lobbyScreen .guide-list li span {font-size:inherit}
+@media(max-width:850px) {
+  #lobbyScreen {height:auto;min-height:calc(100vh - 16px);overflow:visible}
+  #lobbyScreen .lobby-grid {flex:none}
+  #lobbyScreen .dashboard-panel {overflow:visible}
+}
+@media(max-height:760px) and (min-width:851px) {
+  #lobbyScreen {padding:8px 18px;gap:4px}
+  #lobbyScreen .lobby-banner {height:48px}
+  #lobbyScreen .lobby-banner .uno-card {height:44px;width:30px}
+  #lobbyScreen > h1 {font-size:2rem}
+  #lobbyScreen .dashboard-panel {padding:8px 12px;gap:5px}
+  #lobbyScreen .stat-box {padding:4px}
+  #lobbyScreen .xp-panel {padding:5px 8px}
+  #lobbyScreen .guide-list li {padding:3px 5px}
+}
+
+  </style>
 </head>
 <body>
 
