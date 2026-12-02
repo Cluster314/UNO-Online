@@ -1096,12 +1096,22 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     let lastHandledHashRoute = '';
 
     async function checkUrlRoomJoin() {
-      const route = window.location.hash.replace(/^#\/?/, '').split('/');
-      const routeType = route[0] || '';
-      const routeValue = route[1] || '';
-      const legacyRoom = new URLSearchParams(window.location.search).get('room');
+      const params = new URLSearchParams(window.location.search);
+      const roomFromUrl = params.get('room');
+      const botFromUrl = params.get('bot') === '1';
+      const hashRoute = window.location.hash.replace(/^#\/?/, '').split('/');
+      const legacyRoom = hashRoute[0] === 'play' && /^\d{6}$/.test(hashRoute[1] || '') ? hashRoute[1] : null;
+      const legacyBot = hashRoute[0] === 'play' && hashRoute[1] === 'bot';
 
-      if (routeType === 'play' && routeValue === 'bot') {
+      if (!isPlayPage && (roomFromUrl || botFromUrl || legacyRoom || legacyBot)) {
+        const destination = botFromUrl || legacyBot
+          ? 'play.html?bot=1'
+          : 'play.html?room=' + (roomFromUrl || legacyRoom);
+        window.location.replace(destination);
+        return;
+      }
+
+      if (botFromUrl || legacyBot) {
         if (!isCpuMode && lastHandledHashRoute !== 'play/bot') {
           lastHandledHashRoute = 'play/bot';
           await startCpuGame();
@@ -1109,13 +1119,13 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
         return;
       }
 
-      const roomFromUrl = routeType === 'play' && /^\d{6}$/.test(routeValue) ? routeValue : legacyRoom;
-      if (roomFromUrl && roomFromUrl.length === 6 && currentRoomCode !== roomFromUrl) {
-        lastHandledHashRoute = 'play/' + roomFromUrl;
-        await joinRoomByCode(roomFromUrl);
-      } else if (!roomFromUrl && !currentRoomCode && !isCpuMode) {
-        lastHandledHashRoute = '';
-        showScreen('lobbyScreen');
+      const code = roomFromUrl || legacyRoom;
+      if (code && /^\d{6}$/.test(code) && currentRoomCode !== code) {
+        lastHandledHashRoute = 'play/' + code;
+        await joinRoomByCode(code);
+      } else if (!code && !isCpuMode && !currentRoomCode) {
+        if (isPlayPage) window.location.replace('index.html');
+        else showScreen('lobbyScreen');
       }
     }
 
@@ -1243,7 +1253,11 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
       showScreen('gameScreen');
       renderGame(cpuGame);
     }
-    document.getElementById('playVsCpuBtn').onclick = startCpuGame;
+    const isPlayPage = window.location.pathname.endsWith('/play.html');
+    document.getElementById('playVsCpuBtn').onclick = () => {
+      if (isPlayPage) startCpuGame();
+      else window.location.href = 'play.html?bot=1';
+    };
 
     // CREATE ROOM & JOIN HANDLERS
     document.getElementById('createRoomBtn').onclick = async () => {
@@ -1425,6 +1439,10 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     };
 
     function leaveLobbyUI() {
+      if (isPlayPage) {
+        window.location.href = 'index.html';
+        return;
+      }
       if (roomListener) {
         roomListener();
         roomListener = null;
@@ -1996,10 +2014,10 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     }
 
     function setHashRoute(route) {
-      const nextHash = route ? '#/' + route : '';
-      if (window.location.hash !== nextHash) {
-        window.history.replaceState({}, document.title, window.location.pathname + window.location.search + nextHash);
-      }
+      if (!route || isPlayPage) return;
+      const parts = route.split('/');
+      const destination = parts[1] === 'bot' ? 'play.html?bot=1' : 'play.html?room=' + parts[1];
+      window.location.href = destination;
     }
   </script>
 </body>
