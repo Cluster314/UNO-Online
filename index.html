@@ -565,6 +565,32 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
   #lobbyScreen .guide-list li {padding:3px 5px}
 }
 
+  
+
+/* MAKE THE LOBBY USE THE FULL AVAILABLE SCREEN */
+@media (min-width:851px) {
+  #lobbyScreen {
+    display:flex !important;
+    flex-direction:column;
+    width:100%;
+    height:calc(100vh - 44px);
+    min-height:calc(100vh - 44px);
+  }
+  #lobbyScreen .lobby-grid {
+    display:grid;
+    flex:1 1 auto;
+    align-items:stretch;
+    min-height:0;
+  }
+  #lobbyScreen .dashboard-panel {
+    height:100%;
+    justify-content:space-evenly;
+  }
+  #lobbyScreen .guide-panel {
+    justify-content:space-evenly;
+  }
+}
+
   </style>
 </head>
 <body>
