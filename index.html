@@ -1405,7 +1405,8 @@ input:focus {border-color:var(--arcade-cyan);box-shadow:0 0 0 3px #27d8ff22}
     }
 
     document.getElementById('copyInviteLinkBtn').onclick = () => {
-      const inviteUrl = `${window.location.origin}${window.location.pathname}#/play/${currentRoomCode}`;
+      const basePath = window.location.pathname.replace(/play\.html$/, '').replace(/\/$/, '');
+      const inviteUrl = `${window.location.origin}${basePath}/play.html?room=${currentRoomCode}`;
       navigator.clipboard.writeText(inviteUrl).then(() => {
         alert("Invite link copied to clipboard!");
       }).catch(err => {
