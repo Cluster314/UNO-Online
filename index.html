@@ -1006,6 +1006,27 @@ input:focus { transform: translateY(-1px); }
   *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
+
+/* CENTER THE LOGIN / AUTH PAGE */
+#authScreen {
+  width: min(760px, calc(100% - 32px)) !important;
+  max-width: 760px !important;
+  min-height: calc(100vh - 44px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+#authScreen > * {
+  max-width: 100%;
+}
+#authScreen .auth-box {
+  width: min(420px, 100%) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
 </style>
 </head>
 <body>
