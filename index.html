@@ -1027,6 +1027,102 @@ input:focus { transform: translateY(-1px); }
   margin-right: auto !important;
 }
 
+
+/* CLEAN UP PROFILE + RULES LOBBY CARDS */
+#lobbyScreen .lobby-grid {
+  width: min(1180px, 100%);
+  margin: 26px auto 0;
+  align-items: stretch;
+  gap: clamp(18px, 2.5vw, 30px);
+}
+#lobbyScreen .dashboard-panel {
+  min-width: 0;
+  padding: clamp(18px, 2.2vw, 28px);
+  border: 1px solid rgba(111,190,255,.18);
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(17,31,51,.88), rgba(9,18,32,.88));
+  box-shadow: 0 14px 34px rgba(0,0,0,.24);
+  gap: 18px;
+}
+#lobbyScreen .dashboard-panel:before {
+  left: 22px;
+  width: 48px;
+  height: 2px;
+  opacity: .75;
+}
+#lobbyScreen .dashboard-panel h3 {
+  margin: 0 0 16px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid rgba(130,190,255,.16);
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  line-height: 1.2;
+}
+#lobbyScreen .profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 14px 0 18px;
+}
+#lobbyScreen .stat-box {
+  min-width: 0;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 6px;
+  border: 1px solid rgba(113,184,255,.14);
+  border-radius: 11px;
+  background: rgba(35,58,87,.48);
+  box-shadow: none;
+}
+#lobbyScreen .stat-box span {
+  font-size: .72rem;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+#lobbyScreen .stat-box strong {
+  margin-top: 5px;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1;
+}
+#lobbyScreen .guide-panel { gap: 8px; }
+#lobbyScreen .guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#lobbyScreen .guide-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 9px 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(130,190,255,.12);
+  border-radius: 0;
+  background: transparent;
+  line-height: 1.35;
+}
+#lobbyScreen .guide-list li:last-child { border-bottom: 0; }
+#lobbyScreen .guide-list li span {
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0;
+  color: #ffd447;
+  font-size: .92rem;
+}
+@media(max-width:760px) {
+  #lobbyScreen .lobby-grid { grid-template-columns: 1fr; }
+  #lobbyScreen .profile-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media(max-width:380px) {
+  #lobbyScreen .guide-list li { display: block; }
+  #lobbyScreen .guide-list li span { margin-right: 5px; }
+}
+
 </style>
 </head>
 <body>
