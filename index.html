@@ -2209,7 +2209,11 @@ body {
               </span>
             </div>
           `).join('') : '';
-          document.getElementById('joinRequestStatus').style.display = !isHost && !isMember && myRequest && myRequest.status === "pending" ? 'block' : 'none';
+          const requestStatus = document.getElementById('joinRequestStatus');
+          requestStatus.style.display = !isHost && !isMember && myRequest && (myRequest.status === "pending" || myRequest.status === "denied") ? 'block' : 'none';
+          requestStatus.innerText = myRequest && myRequest.status === "denied"
+            ? "The host declined your join request. You can try requesting again."
+            : "Waiting for the host to approve your request...";
 
           const hasEnoughPlayers = room.players.length >= 2;
           document.getElementById('copyInviteLinkBtn').style.display = isHost ? 'block' : 'none';
