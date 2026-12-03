@@ -1279,6 +1279,56 @@ input:focus { transform: translateY(-1px); }
   }
 }
 
+
+/* CENTER THE END-OF-GAME LEADERBOARD */
+#resultsScreen {
+  width: min(1100px, calc(100vw - 40px)) !important;
+  max-width: 1100px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+#resultsScreen .results-table {
+  display: table !important;
+  width: 100% !important;
+  max-width: 1000px !important;
+  margin: 18px auto 0 !important;
+  align-self: center !important;
+  table-layout: fixed;
+  box-sizing: border-box !important;
+  transform: none !important;
+  float: none !important;
+}
+#resultsScreen .results-table th,
+#resultsScreen .results-table td {
+  text-align: center !important;
+  vertical-align: middle;
+}
+#resultsScreen #returnLobbyBtn {
+  align-self: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#resultsScreen .game-credits {
+  width: 100%;
+  text-align: center;
+}
+@media(max-width:650px) {
+  #resultsScreen {
+    width: calc(100vw - 20px) !important;
+    padding: 16px 10px !important;
+  }
+  #resultsScreen .results-table {
+    font-size: .72rem;
+  }
+  #resultsScreen .results-table th,
+  #resultsScreen .results-table td {
+    padding: 8px 3px !important;
+    overflow-wrap: anywhere;
+  }
+}
+
 </style>
 </head>
 <body>
