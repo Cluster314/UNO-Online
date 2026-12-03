@@ -2907,13 +2907,12 @@ body {
       const secondLastPlace = sortedResults.length > 1 ? sortedResults[sortedResults.length - 2] : null;
       const reveal = document.getElementById('opponentHandsReveal');
       const revealList = document.getElementById('opponentHandsList');
-      const didWin = winner && winner.id === currentUser.uid;
       const wasLastEliminated = lastPlace && lastPlace.id === currentUser.uid;
-      const canSeeHands = didWin || wasLastEliminated;
+      const canSeeHands = !wasLastEliminated;
       reveal.style.display = canSeeHands ? 'block' : 'none';
 
-      if (didWin) {
-        reveal.querySelector('h3').innerText = "YOUR OPPONENTS' CARDS";
+      if (canSeeHands) {
+        reveal.querySelector('h3').innerText = "EVERYONE ELSE'S REMAINING CARDS";
         revealList.innerHTML = (room.players || [])
           .filter(player => player.id !== currentUser.uid)
           .map(player => `
@@ -2924,17 +2923,6 @@ body {
               </div>
             </div>
           `).join('');
-      } else if (wasLastEliminated && secondLastPlace) {
-        const runnerUp = (room.players || []).find(player => player.id === secondLastPlace.id);
-        reveal.querySelector('h3').innerText = "THE PREVIOUS PLAYER'S CARDS";
-        revealList.innerHTML = runnerUp ? `
-          <div class="dashboard-panel" style="text-align:left;">
-            <h3>${String(runnerUp.name || secondLastPlace.name || "Opponent").replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))} — ${(runnerUp.hand || []).length} cards left</h3>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
-              ${(runnerUp.hand || []).map(card => renderCardHTML(card)).join('')}
-            </div>
-          </div>
-        ` : '';
       } else {
         revealList.innerHTML = '';
       }
