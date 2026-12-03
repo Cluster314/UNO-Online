@@ -1735,7 +1735,7 @@ body {
         const played = pData.gamesPlayed || 0;
         const wins = pData.gamesWon || 0;
         let ratio = "0.00";
-        if (wins > 0) ratio = (played / wins).toFixed(2);
+        if (played > 0) ratio = (wins / played).toFixed(2);
 
         const profileXP = Math.max(0, Number(pData.xp) || 0);
         const profileLevel = Math.floor(profileXP / 1000) + 1;
@@ -1854,7 +1854,7 @@ body {
 
       let ratio = "0.00";
       if (wins > 0) {
-        ratio = (played / wins).toFixed(2);
+        ratio = (wins / played).toFixed(2);
       }
 
       document.getElementById('profileRatio').innerText = ratio;
