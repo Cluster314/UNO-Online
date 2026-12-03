@@ -1497,7 +1497,7 @@ body {
         <div class="stat-box"><span>Played</span><strong id="modalProfilePlayed">0</strong></div>
         <div class="stat-box"><span>Wins</span><strong id="modalProfileWins">0</strong></div>
         <div class="stat-box"><span>Losses</span><strong id="modalProfileLosses">0</strong></div>
-        <div class="stat-box"><span>W/L Ratio</span><strong id="modalProfileRatio">0.00</strong></div>
+        <div class="stat-box"><span>Games / Wins</span><strong id="modalProfileRatio">0.00</strong></div>
       </div>
       <div class="xp-panel modal-xp">
         <div class="xp-heading"><span>LEVEL PROGRESS</span><strong id="modalXpProgressText">0 / 1,000 XP</strong></div>
@@ -1551,7 +1551,7 @@ body {
             <div class="stat-box"><span>Played</span><strong id="profilePlayed">0</strong></div>
             <div class="stat-box"><span>Wins</span><strong id="profileWins">0</strong></div>
             <div class="stat-box"><span>Losses</span><strong id="profileLosses">0</strong></div>
-            <div class="stat-box"><span>W/L Ratio</span><strong id="profileRatio">0.00</strong></div>
+            <div class="stat-box"><span>Games / Wins</span><strong id="profileRatio">0.00</strong></div>
           </div>
           <div class="xp-panel">
             <div class="xp-heading"><span>LEVEL PROGRESS</span><strong id="xpProgressText">0 / 1,000 XP</strong></div>
@@ -1734,10 +1734,8 @@ body {
 
         const played = pData.gamesPlayed || 0;
         const wins = pData.gamesWon || 0;
-        const losses = Math.max(0, played - wins);
         let ratio = "0.00";
-        if (losses > 0) ratio = (wins / losses).toFixed(2);
-        else if (wins > 0) ratio = wins.toFixed(2);
+        if (wins > 0) ratio = (played / wins).toFixed(2);
 
         const profileXP = Math.max(0, Number(pData.xp) || 0);
         const profileLevel = Math.floor(profileXP / 1000) + 1;
@@ -1855,10 +1853,8 @@ body {
       document.getElementById('profileLosses').innerText = losses;
 
       let ratio = "0.00";
-      if (losses > 0) {
-        ratio = (wins / losses).toFixed(2);
-      } else if (wins > 0) {
-        ratio = wins.toFixed(2);
+      if (wins > 0) {
+        ratio = (played / wins).toFixed(2);
       }
 
       document.getElementById('profileRatio').innerText = ratio;
