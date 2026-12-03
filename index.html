@@ -1123,6 +1123,53 @@ input:focus { transform: translateY(-1px); }
   #lobbyScreen .guide-list li span { margin-right: 5px; }
 }
 
+
+/* WIDEN AND BALANCE THE LOBBY */
+#lobbyScreen {
+  width: min(1800px, calc(100vw - 44px)) !important;
+  max-width: 1800px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+#lobbyScreen .lobby-grid {
+  width: 100% !important;
+  max-width: 1600px !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  margin: 26px auto 0 !important;
+  gap: clamp(20px, 2.5vw, 38px) !important;
+}
+#lobbyScreen .dashboard-panel {
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+#lobbyScreen .guide-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+}
+#lobbyScreen .guide-panel h3 {
+  align-self: stretch;
+  text-align: left;
+  margin: 0 0 4px !important;
+}
+#lobbyScreen .guide-list {
+  width: 100%;
+  align-self: stretch;
+}
+@media(max-width:760px) {
+  #lobbyScreen {
+    width: calc(100vw - 20px) !important;
+  }
+  #lobbyScreen .lobby-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
 </style>
 </head>
 <body>
